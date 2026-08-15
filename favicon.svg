@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Timothy Nishimura">
+  <rect width="64" height="64" rx="12" fill="#1c1c1e"/>
+  <text x="32" y="45"
+        font-family="DM Serif Display, Georgia, 'Times New Roman', serif"
+        font-size="42" font-weight="400" text-anchor="middle" fill="#f4f2ee">T</text>
+  <circle cx="49" cy="17" r="5" fill="#5b8db8"/>
+</svg>
