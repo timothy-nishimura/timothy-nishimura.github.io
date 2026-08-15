@@ -3,12 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Le Robot François - Timothy Nishimura</title>
+
+  <title>How I Turned My French Vocabulary Chatbot Into a Custom GPT - Timothy Nishimura</title>
   <meta name="description" content="How I turned a ManyChat French vocabulary chatbot into a lightweight custom GPT in the OpenAI store." />
-  <meta property="og:title" content="Le Robot François - Timothy Nishimura" />
+  <meta property="og:title" content="How I Turned My French Vocabulary Chatbot Into a Custom GPT" />
   <meta property="og:description" content="From ManyChat to the GPT Store. A case study in architectural simplicity." />
   <meta property="og:type" content="article" />
   <link rel="canonical" href="https://timothynishimura.com/french-vocabulary-chatgpt/" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://timothynishimura.com/french-vocabulary-chatgpt/#article",
+    "headline": "How I Turned My French Vocabulary Chatbot Into a Custom GPT",
+    "description": "Rebuilding Le Robot Francois from a ManyChat flow into a Custom GPT, and what the refactor taught me about architectural simplicity.",
+    "url": "https://timothynishimura.com/french-vocabulary-chatgpt/",
+    "datePublished": "2025-05-20",
+    "dateModified": "2026-08-13",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://timothynishimura.com/french-vocabulary-chatgpt/" },
+    "author": { "@id": "https://timothynishimura.com/#person" },
+    "publisher": { "@id": "https://timothynishimura.com/#person" },
+    "isPartOf": { "@id": "https://timothynishimura.com/#website" },
+    "keywords": ["Custom GPT", "ChatGPT", "ManyChat", "French vocabulary", "chatbot", "prompt engineering"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
@@ -18,10 +40,11 @@
     :root {
       --ink: #1c1c1e;
       --ink-mid: #4a4a50;
-      --ink-soft: #8e8e94;
+      --ink-soft: #66666d;
       --paper: #f4f2ee;
       --paper-warm: #ebe7e0;
-      --rule: #d8d4cc;
+      --rule: #c9c4ba;
+      --rule-strong: #a9a396;
       --blue: #5b8db8;
       --blue-light: #dce9f5;
       --blue-deep: #2d5a84;
@@ -41,10 +64,15 @@
       font-family: var(--body);
       line-height: 1.7;
       min-height: 100vh;
-      cursor: none;
     }
 
+    html.custom-cursor,
+    html.custom-cursor body,
+    html.custom-cursor a,
+    html.custom-cursor button { cursor: none; }
+
     #cursor {
+      display: none;
       position: fixed;
       top: 0; left: 0;
       width: 10px; height: 10px;
@@ -56,6 +84,7 @@
       transition: width 0.2s, height 0.2s;
       mix-blend-mode: multiply;
     }
+    html.custom-cursor #cursor { display: block; }
     #cursor.hover { width: 30px; height: 30px; opacity: 0.4; }
 
     .wrapper { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
@@ -259,8 +288,10 @@
       color: #1a6b3a;
     }
 
+    .card-headline em { font-style: italic; color: var(--blue-deep); }
     .card-headline {
       font-family: var(--serif);
+      font-weight: 400;
       font-size: 1.375rem;
       color: var(--ink);
       line-height: 1.25;
@@ -317,6 +348,7 @@
     }
 
     .section-label {
+      font-weight: 500;
       font-family: var(--mono);
       font-size: 0.6875rem;
       letter-spacing: 0.16em;
@@ -552,11 +584,44 @@
       #menu-toggle { display: block; }
       footer .wrapper { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 10000;
+      font-family: var(--mono); font-size: 0.8125rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--ink); color: var(--paper);
+      padding: 0.75rem 1.25rem; text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Visible keyboard focus */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--blue-deep, #2d5a84);
+      outline-offset: 3px; border-radius: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      html.custom-cursor, html.custom-cursor body,
+      html.custom-cursor a, html.custom-cursor button { cursor: auto; }
+      html.custom-cursor #cursor { display: none; }
+    }
   </style>
 </head>
 <body>
 
-<div id="cursor"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div id="cursor" aria-hidden="true"></div>
 
 <header id="header">
   <div class="wrapper">
@@ -565,7 +630,7 @@
       <a href="/#about">About</a>
       <a href="/#work">Work</a>
       <a href="/#writing">Writing</a>
-      <a href="/#connect">Say hi</a>
+      <a href="/#connect">Find me</a>
     </nav>
     <button id="menu-toggle" aria-label="Toggle menu" aria-controls="main-nav">
       <span></span>
@@ -573,6 +638,8 @@
     </button>
   </div>
 </header>
+
+<main id="main">
 
 <!-- ══════════════════════════════════════
      FEATURED PROJECT CARD
@@ -615,7 +682,7 @@
         </div>
 
         <div>
-          <div class="card-headline">A French vocabulary trainer rebuilt for the AI era</div>
+          <h1 class="card-headline">How I Turned My French Vocabulary Chatbot Into a <em>Custom GPT</em></h1>
         </div>
 
         <div class="card-desc">
@@ -642,7 +709,7 @@
      ══════════════════════════════════════ -->
 <section class="timeline-section reveal">
   <div class="wrapper--narrow">
-    <div class="section-label">§ Project History</div>
+    <h2 class="section-label">§ Project History</h2>
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -789,26 +856,34 @@
   </div>
 </section>
 
+</main>
+
+
 <footer>
   <div class="wrapper">
-    <span class="footer-copy">© 2025 Timothy Nishimura</span>
+    <span class="footer-copy">© 2026 Timothy Nishimura</span>
     <span class="footer-motto">Out of many, one.</span>
   </div>
 </footer>
 
 <script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cursor = document.getElementById('cursor');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
+  if (cursor && finePointer && !reduceMotion) {
+    document.documentElement.classList.add('custom-cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+  }
   document.querySelectorAll('a').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
   });
   const header = document.getElementById('header');
   const menuToggle = document.getElementById('menu-toggle');
-  
+
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 40);
   });
@@ -835,6 +910,11 @@
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   reveals.forEach(el => obs.observe(el));
 </script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "834ba71108b54de79f7943f4a6c6e112"}'></script>
+<!-- End Cloudflare Web Analytics -->
 
 </body>
 </html>

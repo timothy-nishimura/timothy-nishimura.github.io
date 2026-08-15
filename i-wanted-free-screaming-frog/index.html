@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>I Wanted a Free Screaming Frog. I Built a Crawl Engine. - Timothy Nishimura</title>
   <meta name="description" content="What started as a hunt for a cheaper SEO crawler turned into an open-source crawl engine built around the MCP protocol and Claude. Here's how that happened." />
   <meta property="og:title" content="I Wanted a Free Screaming Frog. I Built a Crawl Engine." />
@@ -14,6 +15,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://timothynishimura.com/i-wanted-free-screaming-frog/og-image.png" />
   <link rel="canonical" href="https://timothynishimura.com/i-wanted-free-screaming-frog/" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -21,22 +26,15 @@
     "headline": "I Wanted a Free Screaming Frog. I Built a Crawl Engine.",
     "description": "What started as a hunt for a cheaper SEO crawler turned into an open-source crawl engine built around the MCP protocol and Claude. Here's how that happened.",
     "datePublished": "2026-06-18",
-    "dateModified": "2026-06-18",
+    "dateModified": "2026-08-13",
     "url": "https://timothynishimura.com/i-wanted-free-screaming-frog/",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://timothynishimura.com/i-wanted-free-screaming-frog/"
     },
-    "author": {
-      "@type": "Person",
-      "name": "Timothy Nishimura",
-      "url": "https://timothynishimura.com"
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Timothy Nishimura",
-      "url": "https://timothynishimura.com"
-    },
+    "author": { "@id": "https://timothynishimura.com/#person" },
+    "publisher": { "@id": "https://timothynishimura.com/#person" },
+    "isPartOf": { "@id": "https://timothynishimura.com/#website" },
     "image": "https://timothynishimura.com/i-wanted-free-screaming-frog/og-image.png",
     "keywords": ["web crawling", "MCP", "Claude", "open source", "TypeScript", "Node.js", "SEO tools"]
   }
@@ -50,10 +48,11 @@
     :root {
       --ink: #1c1c1e;
       --ink-mid: #4a4a50;
-      --ink-soft: #8e8e94;
+      --ink-soft: #66666d;
       --paper: #f4f2ee;
       --paper-warm: #ebe7e0;
-      --rule: #d8d4cc;
+      --rule: #c9c4ba;
+      --rule-strong: #a9a396;
       --blue: #5b8db8;
       --blue-light: #dce9f5;
       --blue-deep: #2d5a84;
@@ -70,11 +69,16 @@
       font-family: var(--body);
       line-height: 1.7;
       min-height: 100vh;
-      cursor: none;
     }
+
+    html.custom-cursor,
+    html.custom-cursor body,
+    html.custom-cursor a,
+    html.custom-cursor button { cursor: none; }
 
     /* Cursor */
     #cursor {
+      display: none;
       position: fixed;
       top: 0; left: 0;
       width: 10px; height: 10px;
@@ -86,6 +90,7 @@
       transition: width 0.2s, height 0.2s;
       mix-blend-mode: multiply;
     }
+    html.custom-cursor #cursor { display: block; }
     #cursor.hover { width: 30px; height: 30px; opacity: 0.4; }
 
     /* Layout */
@@ -445,11 +450,55 @@
       #menu-toggle { display: block; }
       footer .wrapper { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 10000;
+      font-family: var(--mono); font-size: 0.8125rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--ink); color: var(--paper);
+      padding: 0.75rem 1.25rem; text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Visible keyboard focus */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--blue-deep, #2d5a84);
+      outline-offset: 3px; border-radius: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      html.custom-cursor, html.custom-cursor body,
+      html.custom-cursor a, html.custom-cursor button { cursor: auto; }
+      html.custom-cursor #cursor { display: none; }
+    }
+
+    /* Correction note */
+    .correction {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .correction strong { color: var(--ink-mid); font-weight: 500; }
   </style>
 </head>
 <body>
 
-<div id="cursor"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div id="cursor" aria-hidden="true"></div>
 
 <header id="header">
   <div class="wrapper">
@@ -458,7 +507,7 @@
       <a href="/#about">About</a>
       <a href="/#work">Work</a>
       <a href="/#writing">Writing</a>
-      <a href="/#connect">Say hi</a>
+      <a href="/#connect">Find me</a>
     </nav>
     <button id="menu-toggle" aria-label="Toggle menu" aria-controls="main-nav">
       <span></span>
@@ -466,6 +515,8 @@
     </button>
   </div>
 </header>
+
+<main id="main">
 
 <section class="post-header">
   <div class="wrapper--narrow">
@@ -497,7 +548,7 @@
 
     <p>I was looking at alternatives to a paid Screaming Frog license and got what I thought was a pretty bright idea. Build my own. How hard could it be?</p>
 
-    <p>The answer, predictably, is: harder than I expected, more interesting than I anticipated, and ultimately worth it. The result is <a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">an open-source crawl engine</a> I'm releasing today - a TypeScript monorepo with a crawl core, an MCP server that exposes it as Claude tools, and a Chrome pipe module that handles JavaScript-rendered pages. It's production-hardened, MIT-licensed, and built to be extended.</p>
+    <p>The answer, predictably, is: harder than I expected, more interesting than I anticipated, and ultimately worth it. The result is <a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">an open-source crawl engine</a> I'm releasing today - a TypeScript monorepo with a crawl core, an MCP server that exposes it as Claude tools, and a Chrome pipe module that handles JavaScript-rendered pages. It's MIT-licensed and built to be extended. It's a v1: the crawl core and the SSRF layer are tested, the rest isn't yet.</p>
 
     <p>This is the story of how it got designed the way it did.</p>
 
@@ -515,11 +566,11 @@
 
     <h2>The Chrome Pipe</h2>
 
-    <p>The most unconventional decision in the codebase is how JavaScript-rendered pages are handled. A lot of crawlers reach for Puppeteer or Playwright and spin up a headless browser. That works, but it adds infrastructure weight and its own fingerprinting surface.</p>
+    <p>The most unconventional decision in the codebase is a <em>second</em> way to handle JavaScript-rendered pages. The engine ships a Playwright backend, and that's still the right default for unattended crawling - <code>PlaywrightFetchBackend</code> is what the README recommends for JS-rendered SPAs. But a headless browser adds infrastructure weight and its own fingerprinting surface, so I wanted an alternative for the interactive case.</p>
 
-    <p>This engine takes a different approach. The MCP server exposes a tool called <code>fetch_page_via_chrome_pipe</code> that delegates rendering to <a href="https://docs.claude.com/en/docs/agents-and-tools/claude-in-chrome" target="_blank" rel="noopener">Claude in Chrome</a> - the browser extension that lets Claude see and interact with your actual Chrome session. Claude navigates to the URL, captures the rendered HTML, and pipes it back. The crawl engine receives a full DOM snapshot, the same as it would from any other backend.</p>
+    <p>So there's a second backend alongside it. The MCP server exposes a tool called <code>fetch_page_via_chrome_pipe</code> that delegates rendering to <a href="https://docs.claude.com/en/docs/agents-and-tools/claude-in-chrome" target="_blank" rel="noopener">Claude in Chrome</a> - the browser extension that lets Claude see and interact with your actual Chrome session. Claude navigates to the URL, captures the rendered HTML, and pipes it back. The crawl engine receives a full DOM snapshot, the same as it would from any other backend.</p>
 
-    <p>What you get: real browser rendering, your existing session cookies, and no headless browser to maintain. What this means for the architecture: the rendering backend is just another swappable module. The engine doesn't care whether a page arrived via <code>fetch()</code> or a Chrome pipe.</p>
+    <p>What you get: real browser rendering, driven interactively, with no headless browser to maintain. What this means for the architecture: the rendering backend is just another swappable module. The engine doesn't care whether a page arrived via <code>fetch()</code> or a Chrome pipe.</p>
 
     <div class="callout">
       <p>This pattern is genuinely new territory. Using Claude in Chrome as a first-class rendering backend - rather than a UI automation tool - opens up workflows that headless browsers can't replicate, particularly for sites that detect and block automated clients.</p>
@@ -543,11 +594,13 @@
 
     <p>The public snapshot includes the engine core, the MCP server with a set of working tools (<code>crawl_site</code>, <code>fetch_page</code>, <code>fetch_api</code>, <code>extract_links</code>, <code>summarize_manifest</code>), the Chrome pipe module, extractors for SEO data, links, headings, images, and schema.org markup, and a dev container config so you can be up and running in a few minutes.</p>
 
-    <p>It's a TypeScript monorepo using npm workspaces. The test suite has full coverage of the core. There's a Dork Builder utility in the MCP module if you want to build structured search queries from templates. The architecture doc is in the README.</p>
+    <p>It's a TypeScript monorepo using npm workspaces. The test suite covers the crawl config, the engine loop, the SSRF guard, and the URL primitives - four modules, with no CI gate on coverage yet. There's a Dork Builder utility in the MCP module if you want to build structured search queries from templates. The architecture doc is in the README.</p>
 
     <p>I built this because I needed it. I'm releasing it because the patterns - MCP-native crawling, Chrome-as-pipe rendering, SSRF protection by default - seem worth sharing. If you build something with it, I'd genuinely like to know.</p>
 
     <p><a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">github.com/timothy-nishimura/crawl</a></p>
+
+    <p class="correction"><strong>Corrected 13 August 2026.</strong> The original version called the engine "production-hardened" and said the test suite had full coverage of the core. Neither held up: four test files cover four modules, and there's no CI. It also framed the Chrome pipe as an alternative to Playwright without saying the repo ships a Playwright backend that the README recommends. Those passages are rewritten above, and the "existing session cookies" line is gone from the Chrome pipe section - crawling with a live authenticated session is a trade-off, not a benefit, and it read badly two paragraphs from the security section.</p>
 
   </div>
 </article>
@@ -568,6 +621,9 @@
   </div>
 </section>
 
+</main>
+
+
 <footer>
   <div class="wrapper">
     <span class="footer-copy">© 2026 Timothy Nishimura</span>
@@ -576,11 +632,16 @@
 </footer>
 
 <script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cursor = document.getElementById('cursor');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
+  if (cursor && finePointer && !reduceMotion) {
+    document.documentElement.classList.add('custom-cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+  }
   document.querySelectorAll('a').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
@@ -615,6 +676,11 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   reveals.forEach(el => obs.observe(el));
 </script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "834ba71108b54de79f7943f4a6c6e112"}'></script>
+<!-- End Cloudflare Web Analytics -->
 
 </body>
 </html>
