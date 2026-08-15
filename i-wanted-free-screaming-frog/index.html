@@ -482,16 +482,23 @@
       html.custom-cursor #cursor { display: none; }
     }
 
-    /* Correction note */
+    /* Correction note — small, sans-serif (mono), clearly secondary to body copy */
     .correction {
       margin-top: 2.75rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--rule);
-      font-size: 0.8125rem;
-      line-height: 1.65;
+      font-family: var(--mono);
+      font-size: 7pt;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
       color: var(--ink-soft);
     }
-    .correction strong { color: var(--ink-mid); font-weight: 500; }
+    .correction strong {
+      color: var(--ink-mid);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
   </style>
 </head>
 <body>
@@ -596,11 +603,11 @@
 
     <p>It's a TypeScript monorepo using npm workspaces. The test suite covers the crawl config, the engine loop, the SSRF guard, and the URL primitives - four modules, with no CI gate on coverage yet. There's a Dork Builder utility in the MCP module if you want to build structured search queries from templates. The architecture doc is in the README.</p>
 
-    <p>I built this because I needed it. I'm releasing it because the patterns - MCP-native crawling, Chrome-as-pipe rendering, SSRF protection by default - seem worth sharing. If you build something with it, I'd genuinely like to know.</p>
+    <p>I built this because I needed it. I'm releasing it as a snapshot, not a maintained project - other priorities come first, and I don't expect to keep pushing updates. If you build something with it, I'd still like to know.</p>
 
     <p><a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">github.com/timothy-nishimura/crawl</a></p>
 
-    <p class="correction"><strong>Corrected 13 August 2026.</strong> The original version called the engine "production-hardened" and said the test suite had full coverage of the core. Neither held up: four test files cover four modules, and there's no CI. It also framed the Chrome pipe as an alternative to Playwright without saying the repo ships a Playwright backend that the README recommends. Those passages are rewritten above, and the "existing session cookies" line is gone from the Chrome pipe section - crawling with a live authenticated session is a trade-off, not a benefit, and it read badly two paragraphs from the security section.</p>
+    <p class="correction"><strong>Corrected 13 August 2026.</strong> The original called the engine "production-hardened" and claimed full test coverage of the core — neither held up: four test files cover four modules, with no CI. It also framed the Chrome pipe as a Playwright alternative without noting the repo ships a Playwright backend the README recommends. Those passages are rewritten above. The "existing session cookies" line is also gone from the Chrome pipe section: a live authenticated session is a trade-off, not a benefit.</p>
 
   </div>
 </article>
