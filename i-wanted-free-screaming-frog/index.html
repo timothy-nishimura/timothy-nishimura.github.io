@@ -482,8 +482,11 @@
       html.custom-cursor #cursor { display: none; }
     }
 
-    /* Correction note — small, sans-serif (mono), clearly secondary to body copy */
-    .correction {
+    /* Correction note — small, sans-serif (mono), clearly secondary to body copy.
+       Selector is qualified as .post-body p.correction so it outranks the
+       .post-body p rule above; a bare .correction class loses that specificity
+       fight and silently falls back to body-copy size/color/line-height. */
+    .post-body p.correction {
       margin-top: 2.75rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--rule);
@@ -493,7 +496,7 @@
       line-height: 1.6;
       color: var(--ink-soft);
     }
-    .correction strong {
+    .post-body p.correction strong {
       color: var(--ink-mid);
       font-weight: 500;
       text-transform: uppercase;
