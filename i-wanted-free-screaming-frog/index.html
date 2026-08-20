@@ -26,7 +26,7 @@
     "headline": "I Wanted a Free Screaming Frog. I Built a Crawl Engine.",
     "description": "What started as a hunt for a cheaper SEO crawler turned into an open-source crawl engine built around the MCP protocol and Claude. Here's how that happened.",
     "datePublished": "2026-06-18",
-    "dateModified": "2026-08-13",
+    "dateModified": "2026-08-20",
     "url": "https://timothynishimura.com/i-wanted-free-screaming-frog/",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -558,7 +558,7 @@
 
     <p>I was looking at alternatives to a paid Screaming Frog license and got what I thought was a pretty bright idea. Build my own. How hard could it be?</p>
 
-    <p>The answer, predictably, is: harder than I expected, more interesting than I anticipated, and ultimately worth it. The result is <a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">an open-source crawl engine</a> I'm releasing today - a TypeScript monorepo with a crawl core, an MCP server that exposes it as Claude tools, and a Chrome pipe module that handles JavaScript-rendered pages. It's MIT-licensed and built to be extended. It's a v1: the crawl core and the SSRF layer are tested, the rest isn't yet.</p>
+    <p>The answer, predictably, is: harder than I expected, more interesting than I anticipated, and ultimately worth it. The result is <a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">an open-source crawl engine</a> I'm releasing today - a TypeScript monorepo with a crawl core, an MCP server that exposes it as Claude tools, standalone extraction toolkits, and a Chrome pipe module that handles JavaScript-rendered pages. It's MIT-licensed and built to be extended.</p>
 
     <p>This is the story of how it got designed the way it did.</p>
 
@@ -590,7 +590,7 @@
 
     <p>One thing I didn't want to compromise on: SSRF protection out of the box. It's easy to ship a crawler that, if pointed at a malicious URL, starts fetching <code>http://169.254.169.254/</code> - the AWS metadata endpoint, or other private network addresses. Most open-source crawlers leave this as an exercise for the operator.</p>
 
-    <p>Here it's built in at the transport layer using a custom <a href="https://undici.nodejs.org/" target="_blank" rel="noopener">undici</a> connector. Private IP ranges - loopback, link-local, RFC 1918 - are blocked before a connection is opened, not after. The default policy is <code>BLOCK_PRIVATE</code>. You can opt out, but you have to do it explicitly.</p>
+    <p>Here it's built in at the transport layer using a custom connector and connection-time DNS resolution. Private IP ranges - loopback, link-local, RFC 1918, multicast, 6to4, and Teredo encapsulation - are blocked at socket creation to prevent TOCTOU DNS rebinding. The default policy is <code>BLOCK_PRIVATE</code>. You can opt out, but you have to do it explicitly.</p>
 
     <h2>What Surprised Me</h2>
 
@@ -602,14 +602,15 @@
 
     <h2>What's in the Repo</h2>
 
-    <p>The public snapshot includes the engine core, the MCP server with a set of working tools (<code>crawl_site</code>, <code>fetch_page</code>, <code>fetch_api</code>, <code>extract_links</code>, <code>summarize_manifest</code>), the Chrome pipe module, extractors for SEO data, links, headings, images, and schema.org markup, and a dev container config so you can be up and running in a few minutes.</p>
+    <p>The public snapshot includes the core engine (<code>@crawl/engine</code>), standalone toolkits (<code>@crawl/extractors</code>, <code>@crawl/tls-backend</code>), the MCP server with 13 working tools (<code>crawl</code>, <code>fetch_page</code>, <code>fetch_api</code>, <code>parse_sitemap</code>, <code>analyze_links</code>, <code>analyze_meta</code>, <code>analyze_headings</code>, <code>analyze_images</code>, <code>analyze_schema</code>, etc.), the Chrome pipe module, and a multi-stage unprivileged Docker configuration.</p>
 
-    <p>It's a TypeScript monorepo using npm workspaces. The test suite covers the crawl config, the engine loop, the SSRF guard, and the URL primitives - four modules, with no CI gate on coverage yet. There's a Dork Builder utility in the MCP module if you want to build structured search queries from templates. The architecture doc is in the README.</p>
+    <p>It's a TypeScript monorepo using npm workspaces with 143 passing unit tests across all packages. The architecture doc is in the README.</p>
 
     <p>I built this because I needed it. I'm releasing it as a snapshot, not a maintained project - other priorities come first, and I don't expect to keep pushing updates. If you build something with it, I'd still like to know.</p>
 
     <p><a href="https://github.com/timothy-nishimura/crawl" target="_blank" rel="noopener">github.com/timothy-nishimura/crawl</a></p>
 
+    <p class="correction"><strong>Updated 20 August 2026.</strong> Reflected the modular package extraction of <code>@crawl/extractors</code> and <code>@crawl/tls-backend</code>, connection-time DNS pinning against SSRF rebinding, session DoS caps, and full unit test coverage across the monorepo.</p>
     <p class="correction"><strong>Corrected 13 August 2026.</strong> The original called the engine "production-hardened" and claimed full test coverage of the core — neither held up: four test files cover four modules, with no CI. It also framed the Chrome pipe as a Playwright alternative without noting the repo ships a Playwright backend the README recommends. Those passages are rewritten above. The "existing session cookies" line is also gone from the Chrome pipe section: a live authenticated session is a trade-off, not a benefit.</p>
 
   </div>
