@@ -111,9 +111,37 @@
         "email": "mailto:info@timothynishimura.com",
         "sameAs": [
           "https://www.linkedin.com/in/timothy-nishimura/",
-          "https://github.com/timothy-nishimura",
-          "https://www.realestateschema.com/"
-        ]
+          "https://github.com/timothy-nishimura"
+        ],
+        "subjectOf": { "@id": "https://timothynishimura.com/real-estate-schema/#article" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.realestateschema.com/#website",
+        "name": "Real Estate Schema",
+        "alternateName": ["RealEstateSchema.com"],
+        "url": "https://www.realestateschema.com/",
+        "author": { "@id": "https://timothynishimura.com/#person" },
+        "creator": { "@id": "https://timothynishimura.com/#person" },
+        "publisher": { "@id": "https://timothynishimura.com/#person" }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://www.realestateschema.com/licenses#dataset",
+        "name": "Real Estate Licensing Data: USA & Canada",
+        "description": "Who issues real estate licenses in each of the 50 US states, the District of Columbia, and Canada's 13 provinces and territories: the regulator and whether it is a government body or a self-regulatory one, the license categories it issues, whether a brokerage holds a license of its own, and the regulator page each entry was checked against, with the date it was read.",
+        "url": "https://www.realestateschema.com/licenses",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isPartOf": { "@id": "https://www.realestateschema.com/#website" },
+        "creator": { "@id": "https://timothynishimura.com/#person" }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://timothynishimura.com/real-estate-schema/#article",
+        "headline": "Real Estate Schema: What Wasn't Resolved, and How I Resolved It",
+        "url": "https://timothynishimura.com/real-estate-schema/",
+        "author": { "@id": "https://timothynishimura.com/#person" },
+        "about": { "@id": "https://www.realestateschema.com/#website" }
       },
       {
         "@type": "Review",
@@ -982,6 +1010,11 @@
   <div class="wrapper">
     <h2 class="section-label reveal">§ Writing</h2>
     <div class="writing-grid">
+      <a class="post-card reveal" href="/real-estate-schema/">
+        <div class="post-date">November 2026</div>
+        <h3 class="post-title">Real Estate Schema: What Wasn't Resolved, and How I Resolved It</h3>
+        <div class="post-excerpt">An AI research agent found my schema tool and its dataset, then couldn't say who built it. Four gaps, four fixes.</div>
+      </a>
       <a class="post-card reveal" href="/i-wanted-free-screaming-frog/">
         <div class="post-date">June 2026</div>
         <h3 class="post-title">I Wanted a Free Screaming Frog. I Built a Crawl Engine.</h3>
@@ -1006,8 +1039,8 @@
   <div class="wrapper">
     <h2 class="section-label reveal">§ Projects &amp; Tools</h2>
     <div class="writing-grid">
-      <a class="post-card reveal" href="https://www.realestateschema.com/" target="_blank" rel="noopener">
-        <div class="post-date">Tool</div>
+      <a class="post-card reveal" href="/real-estate-schema/">
+        <div class="post-date">Tool · 2026</div>
         <h3 class="post-title">Real Estate Schema - JSON-LD Generator for Agents</h3>
         <div class="post-excerpt">Generate valid Schema.org structured data for listings, agent profiles, and open houses. Set your profile once. Copy and paste. No code required.</div>
       </a>

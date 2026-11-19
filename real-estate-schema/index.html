@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Schema: What Wasn't Resolved, and How I Resolved It - Timothy Nishimura</title>
+  <meta name="description" content="An AI research agent found Real Estate Schema, my free structured data tool for agents, and its licensing dataset. It couldn't say who built them. Here's what wasn't resolved and how I fixed it." />
+  <meta property="og:title" content="Real Estate Schema: What Wasn't Resolved, and How I Resolved It" />
+  <meta property="og:description" content="An AI research agent found my schema tool and its dataset, then couldn't say who built it. Four gaps, four fixes." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://timothynishimura.com/real-estate-schema/" />
+  <meta property="og:image" content="https://www.realestateschema.com/opengraph-image.png" />
+  <meta property="og:site_name" content="Timothy Nishimura" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.realestateschema.com/opengraph-image.png" />
+  <link rel="canonical" href="https://timothynishimura.com/real-estate-schema/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://timothynishimura.com/real-estate-schema/#article",
+        "headline": "Real Estate Schema: What Wasn't Resolved, and How I Resolved It",
+        "description": "An AI research agent found Real Estate Schema, my free structured data tool for agents, and its licensing dataset. It couldn't say who built them. Here's what wasn't resolved and how I fixed it.",
+        "datePublished": "2026-11-18",
+        "dateModified": "2026-11-18",
+        "url": "https://timothynishimura.com/real-estate-schema/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://timothynishimura.com/real-estate-schema/"
+        },
+        "author": { "@id": "https://timothynishimura.com/#person" },
+        "publisher": { "@id": "https://timothynishimura.com/#person" },
+        "isPartOf": { "@id": "https://timothynishimura.com/#website" },
+        "image": "https://www.realestateschema.com/opengraph-image.png",
+        "about": [
+          { "@id": "https://www.realestateschema.com/#website" },
+          { "@id": "https://www.realestateschema.com/licenses#dataset" }
+        ],
+        "mentions": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "RealEstateSchema (Yodata)",
+            "url": "https://github.com/Yodata/RealEstateSchema",
+            "description": "A separate, unrelated project: a collaborative data model for real estate software integration."
+          }
+        ],
+        "keywords": ["entity SEO", "entity resolution", "schema.org", "JSON-LD", "structured data", "real estate", "llms.txt", "AI search"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.realestateschema.com/#website",
+        "name": "Real Estate Schema",
+        "alternateName": ["RealEstateSchema.com"],
+        "url": "https://www.realestateschema.com/",
+        "author": { "@id": "https://timothynishimura.com/#person" },
+        "creator": { "@id": "https://timothynishimura.com/#person" },
+        "publisher": { "@id": "https://timothynishimura.com/#person" }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://www.realestateschema.com/licenses#dataset",
+        "name": "Real Estate Licensing Data: USA & Canada",
+        "description": "Who issues real estate licenses in each of the 50 US states, the District of Columbia, and Canada's 13 provinces and territories: the regulator and whether it is a government body or a self-regulatory one, the license categories it issues, whether a brokerage holds a license of its own, and the regulator page each entry was checked against, with the date it was read.",
+        "url": "https://www.realestateschema.com/licenses",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isPartOf": { "@id": "https://www.realestateschema.com/#website" },
+        "creator": { "@id": "https://timothynishimura.com/#person" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://timothynishimura.com/#website",
+        "url": "https://timothynishimura.com/",
+        "name": "Timothy Nishimura",
+        "publisher": { "@id": "https://timothynishimura.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://timothynishimura.com/#person",
+        "name": "Timothy Nishimura",
+        "url": "https://timothynishimura.com/",
+        "sameAs": [
+          "https://www.linkedin.com/in/timothy-nishimura/",
+          "https://github.com/timothy-nishimura"
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1c1c1e;
+      --ink-mid: #4a4a50;
+      --ink-soft: #66666d;
+      --paper: #f4f2ee;
+      --paper-warm: #ebe7e0;
+      --rule: #c9c4ba;
+      --rule-strong: #a9a396;
+      --blue: #5b8db8;
+      --blue-light: #dce9f5;
+      --blue-deep: #2d5a84;
+      --mono: 'DM Mono', monospace;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --body: 'Newsreader', Georgia, serif;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    html.custom-cursor,
+    html.custom-cursor body,
+    html.custom-cursor a,
+    html.custom-cursor button { cursor: none; }
+
+    /* Cursor */
+    #cursor {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 10px; height: 10px;
+      background: var(--blue);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s;
+      mix-blend-mode: multiply;
+    }
+    html.custom-cursor #cursor { display: block; }
+    #cursor.hover { width: 30px; height: 30px; opacity: 0.4; }
+
+    /* Layout */
+    .wrapper { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+    .wrapper--narrow { max-width: 640px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 0;
+      background: var(--paper);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    header.scrolled { border-color: var(--rule); }
+    header .wrapper { display: flex; align-items: center; justify-content: space-between; }
+
+    .wordmark {
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--blue); }
+
+    /* Menu Toggle */
+    #menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1001;
+      position: relative;
+      width: 24px;
+      height: 24px;
+    }
+
+    #menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+      position: absolute;
+      left: 2px;
+    }
+
+    #menu-toggle span:first-child { top: 9px; }
+    #menu-toggle span:last-child { bottom: 9px; }
+
+    header.menu-open #menu-toggle span:first-child { transform: rotate(45deg); top: 11px; }
+    header.menu-open #menu-toggle span:last-child { transform: rotate(-45deg); bottom: 11.5px; }
+
+    /* ── POST HEADER ── */
+    .post-header {
+      padding: 10rem 0 3.5rem;
+    }
+
+    .post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .post-back:hover { color: var(--blue); }
+
+    .post-meta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .post-date {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .post-category {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      background: var(--blue-light);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .post-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .post-title em { font-style: italic; color: var(--blue); }
+
+    .post-subtitle {
+      font-family: var(--body);
+      font-size: 1.125rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-mid);
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    /* ── HERO IMAGE ── */
+    .post-hero {
+      margin: 2.5rem 0 0;
+    }
+    .post-hero > img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px 4px 0 0;
+      border: 1px solid var(--rule);
+      border-bottom: 0;
+    }
+    .repo-aside {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-radius: 0 0 4px 4px;
+      padding: 0.875rem 1.25rem;
+      margin-top: -2px;
+    }
+    .repo-aside-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .repo-aside-link {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--blue-deep);
+      text-decoration: none;
+      border: 1px solid var(--blue);
+      padding: 5px 14px;
+      border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .repo-aside-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+    .aside-brand { display: flex; align-items: center; gap: 0.625rem; }
+    .aside-logo { width: 28px; height: 28px; border-radius: 6px; display: block; }
+    .aside-note {
+      flex-basis: 100%;
+      margin: 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      color: var(--ink-soft);
+    }
+
+    /* ── ARTICLE BODY ── */
+    .post-body {
+      padding: 3.5rem 0 5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Typography */
+    .post-body p {
+      font-size: 1.0625rem;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .post-body h2 {
+      font-family: var(--serif);
+      font-size: 1.625rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 2.75rem 0 0.9rem;
+      line-height: 1.2;
+    }
+
+    .post-body h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin: 2.25rem 0 0.75rem;
+      font-style: italic;
+    }
+
+    .post-body a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-color: var(--blue-light);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+    .post-body a:hover { text-decoration-color: var(--blue); }
+
+    .post-body strong { font-weight: 500; color: var(--ink); }
+    .post-body em { font-style: italic; }
+
+    .post-body ul, .post-body ol {
+      margin: 0 0 1.5rem 0;
+      padding-left: 1.5rem;
+      color: var(--ink-mid);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+    .post-body li { margin-bottom: 0.4rem; }
+
+    .post-body blockquote {
+      border-left: 3px solid var(--blue);
+      margin: 2rem 0;
+      padding: 0.25rem 0 0.25rem 1.5rem;
+    }
+    .post-body blockquote p {
+      font-style: italic;
+      color: var(--ink-mid);
+      font-size: 1.125rem;
+    }
+
+    .post-body hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+    .post-body code {
+      font-family: var(--mono);
+      font-size: 0.875em;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 1px 5px;
+      color: var(--blue-deep);
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--blue-light);
+      border-left: 3px solid var(--blue);
+      border-radius: 0 4px 4px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+    }
+    .callout p { color: var(--blue-deep); margin: 0; font-size: 1rem; }
+    .callout p + p { margin-top: 0.5rem; }
+
+    /* ── POST FOOTER ── */
+    .post-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem 0 5rem;
+    }
+
+    .post-footer-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .related-card {
+      background: var(--paper-warm);
+      padding: 1.25rem 1.5rem;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+      display: block;
+    }
+    .related-card:hover { background: var(--blue-light); border-color: var(--blue); }
+
+    .related-date {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .related-title {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 1.75rem 0;
+    }
+    footer .wrapper { display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--ink-soft); }
+    .footer-motto { font-family: var(--body); font-size: 0.875rem; font-style: italic; color: var(--ink-soft); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body { cursor: auto; }
+      #cursor { display: none; }
+      .related-grid { grid-template-columns: 1fr; }
+      footer .wrapper { flex-direction: column; gap: 0.5rem; text-align: center; }
+      nav {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--paper);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s;
+      }
+      header.menu-open nav {
+        opacity: 1;
+        visibility: visible;
+      }
+      nav a {
+        font-family: var(--serif);
+        font-size: 2rem;
+      }
+      #menu-toggle { display: block; }
+      footer .wrapper { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 10000;
+      font-family: var(--mono); font-size: 0.8125rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--ink); color: var(--paper);
+      padding: 0.75rem 1.25rem; text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Visible keyboard focus */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--blue-deep, #2d5a84);
+      outline-offset: 3px; border-radius: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      html.custom-cursor, html.custom-cursor body,
+      html.custom-cursor a, html.custom-cursor button { cursor: auto; }
+      html.custom-cursor #cursor { display: none; }
+    }
+
+    /* Correction note — small, sans-serif (mono), clearly secondary to body copy.
+       Selector is qualified as .post-body p.correction so it outranks the
+       .post-body p rule above; a bare .correction class loses that specificity
+       fight and silently falls back to body-copy size/color/line-height. */
+    .post-body p.correction {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 7pt;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .post-body p.correction strong {
+      color: var(--ink-mid);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .post-body pre {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin: 0 0 1.5rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+    .post-body pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div id="cursor" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrapper">
+    <a href="/" class="wordmark">T. Nishimura</a>
+    <nav id="main-nav">
+      <a href="/#about">About</a>
+      <a href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#connect">Find me</a>
+    </nav>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="post-header">
+  <div class="wrapper--narrow">
+    <a href="/#writing" class="post-back">← Writing</a>
+
+    <div class="post-meta">
+      <span class="post-date">November 2026</span>
+      <span class="post-category">Entity SEO</span>
+    </div>
+
+    <h1 class="post-title">Real Estate Schema: What Wasn't Resolved, and How I <em>Resolved</em> It</h1>
+
+    <p class="post-subtitle">An AI research agent found my tool, its API and its dataset. Then it said no creator could be verified. For a tool about entity SEO, that's an awkward review.</p>
+  </div>
+</section>
+
+<div class="wrapper--narrow">
+  <div class="post-hero">
+    <img src="topo.svg" alt="Pale blue topographic contour lines on a mint background: the backdrop from realestateschema.com" width="1200" height="630" />
+    <aside class="repo-aside">
+      <div class="aside-brand">
+        <img class="aside-logo" src="logo.png" alt="Real Estate Schema logo" width="28" height="28" />
+        <span class="repo-aside-label">Free tool · RealEstateSchema.com</span>
+      </div>
+      <a class="repo-aside-link" href="https://www.realestateschema.com/" target="_blank" rel="noopener">Open the site →</a>
+      <p class="aside-note">Easter egg: that's the site's background. It's a topographic map generated fresh on every visit, with random peaks and saddles and contour lines traced by marching squares. Reload realestateschema.com and you get new terrain. This one is seed 2026.</p>
+    </aside>
+  </div>
+</div>
+
+<article class="post-body">
+  <div class="wrapper--narrow">
+
+    <p><a href="https://www.realestateschema.com/" target="_blank" rel="noopener">Real Estate Schema</a> is a free structured data tool I built for real estate agents. Most agent websites carry no structured data at all, so Google and AI search have nothing solid to resolve an agent by. The tool is meant to close that gap in minutes, not a consulting engagement.</p>
+
+    <p>It does two things:</p>
+    <ul>
+      <li><strong>Check</strong> tests any page's JSON-LD against a pinned schema.org release (v30.1), with 26 rules. It goes past "is this valid JSON" to "does this type actually have that property", "does every <code>@id</code> resolve", and real estate rules like license credentials and where contact details belong.</li>
+      <li><strong>Create</strong> builds connected markup from a profile you set once: agent profiles, articles, neighborhood guides, FAQs, open houses and help articles.</li>
+    </ul>
+
+    <p>Around that there's a REST API with an <a href="https://www.realestateschema.com/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI description</a> and an <a href="https://www.realestateschema.com/llms.txt" target="_blank" rel="noopener">llms.txt</a> for agents, a local MCP server, a single-file linter for CI, and a <a href="https://www.realestateschema.com/licenses" target="_blank" rel="noopener">licensing dataset</a>: who issues real estate licenses in every US state, DC and every Canadian province and territory, each entry checked against the regulator's own page. It's CC BY 4.0.</p>
+
+    <h2>What wasn't resolved</h2>
+
+    <p>I ran an Exa research agent on "Real Estate Schema" to see what an AI system makes of it. The good news: it found the tools, read <code>llms.txt</code> to describe the API, and found the dataset without being pointed at it. The bad news was one line:</p>
+
+    <blockquote><p>No named creator of the website was verified.</p></blockquote>
+
+    <p>My name is in the footer of every page. The agent also offered Yodata's <a href="https://github.com/Yodata/RealEstateSchema" target="_blank" rel="noopener">RealEstateSchema</a> repository as a possible relative. It's a different project with no connection to mine.</p>
+
+    <p>Google is a resolution system, and so are AI agents. A name in a footer is a string. What I hadn't given them was a clean way to resolve that string to an entity. Four things were unresolved:</p>
+
+    <h3>1. Who made the site</h3>
+    <p>The site's markup described a Person with the <code>@id</code> <code>realestateschema.com/#person</code>. This site describes me as <code>timothynishimura.com/#person</code>. Two identifiers, two nodes. The only thing joining them was a URL string that a careful reader might match and an automated one has no reason to.</p>
+
+    <h3>2. What the relationship was</h3>
+    <p>This site listed realestateschema.com in my <code>sameAs</code>. <code>sameAs</code> means "this is the same thing as". A website is not a person. I'd said the wrong thing in the property meant to be most precise, and nothing anywhere said "made by".</p>
+
+    <h3>3. The text agents actually read</h3>
+    <p>The agent described the API from <code>llms.txt</code>. Neither that file nor the OpenAPI description named anyone. The pages humans read had a byline. The pages agents read didn't.</p>
+
+    <h3>4. Which "RealEstateSchema"</h3>
+    <p>The name collides with Yodata's. The site had no <code>alternateName</code> and nothing saying the two are unrelated, so an agent had no basis for telling them apart.</p>
+
+    <h2>How I resolved it</h2>
+
+    <p>One fix for each, in the same order.</p>
+
+    <h3>1. One identifier for one person</h3>
+    <p>Real Estate Schema's markup now reuses my <code>@id</code> from this site instead of minting its own, with the same <code>sameAs</code> profiles. Any system that reads both sites now merges them into one Person.</p>
+    <pre><code>// before, on realestateschema.com
+{ "@type": "Person", "@id": "https://www.realestateschema.com/#person",
+  "name": "Timothy Nishimura", "url": "https://timothynishimura.com" }
+
+// after
+{ "@type": "Person", "@id": "https://timothynishimura.com/#person",
+  "name": "Timothy Nishimura", "url": "https://timothynishimura.com/",
+  "sameAs": ["https://www.linkedin.com/in/timothy-nishimura/",
+             "https://github.com/timothy-nishimura"] }</code></pre>
+
+    <h3>2. "Made by", said with the right property</h3>
+    <p>The WebSite now names me as <code>author</code>, <code>creator</code> and <code>publisher</code>, and the dataset names me as creator, all by that shared <code>@id</code>. On this site, realestateschema.com is out of my <code>sameAs</code>, which now holds profile pages only. This site's markup describes the WebSite by the same <code>@id</code> realestateschema.com uses for itself, with me as its creator, so both sites state the same fact about the same node.</p>
+
+    <h3>3. A byline where agents look</h3>
+    <p><code>llms.txt</code> and the OpenAPI description now say who made and publishes the site: a name and a link to this site. No email or phone. The site has a no-contact-details rule, and a byline doesn't need them.</p>
+
+    <h3>4. Saying which one it is</h3>
+    <p>The WebSite has <code>alternateName: "RealEstateSchema.com"</code>, the bare domain people actually type. <code>llms.txt</code> says plainly that it isn't affiliated with the Yodata repository, and so does this article.</p>
+
+    <div class="callout">
+      <p>None of this was new information. Every fact was already on the page somewhere. The fix was making each fact resolvable: one identifier, a property that means what it says, and the same claim made in the places machines read.</p>
+    </div>
+
+    <h2>Still unresolved, on purpose</h2>
+
+    <p>I didn't create a Wikidata item for the site. A self-created item for my own project would be self-serving, and there isn't yet enough independent coverage to cite. I'll revisit that once there is.</p>
+
+    <p>The real test is the next crawl. When Exa and the others re-read both sites, I'll run the same query and see whether the creator gets named. If it doesn't, that's the next thing to resolve.</p>
+
+    <p><a href="https://www.realestateschema.com/" target="_blank" rel="noopener">realestateschema.com</a></p>
+
+  </div>
+</article>
+
+<section class="post-footer">
+  <div class="wrapper--narrow">
+    <div class="post-footer-label">More writing</div>
+    <div class="related-grid">
+      <a class="related-card" href="../i-wanted-free-screaming-frog/">
+        <div class="related-date">June 2026</div>
+        <div class="related-title">I Wanted a Free Screaming Frog. I Built a Crawl Engine.</div>
+      </a>
+      <a class="related-card" href="../my-ai-tool-has-the-most-boring-name-ever/">
+        <div class="related-date">May 2025</div>
+        <div class="related-title">My AI Tool Has the Most Boring Name Ever</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <div class="wrapper">
+    <span class="footer-copy">© 2026 Timothy Nishimura</span>
+  </div>
+</footer>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cursor = document.getElementById('cursor');
+  if (cursor && finePointer && !reduceMotion) {
+    document.documentElement.classList.add('custom-cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+  }
+  document.querySelectorAll('a').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  const header = document.getElementById('header');
+  const menuToggle = document.getElementById('menu-toggle');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  menuToggle.addEventListener('click', () => {
+    header.classList.toggle('menu-open');
+    document.body.style.overflow = header.classList.contains('menu-open') ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('#main-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      header.classList.remove('menu-open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "834ba71108b54de79f7943f4a6c6e112"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
