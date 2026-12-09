@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timothy Nishimura — Modern Search &amp; AI Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Serif+Display&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --paper: #f4f2ee;
+        --paper-hero: #ebe7e0;
+        --paper-img: #d9d5cd;
+        --ink: #1c1c1e;
+        --ink-muted: #4a4a50;
+        --rule: #c9c4ba;
+        --blue: #5b8db8;
+        --blue-deep: #2d5a84;
+        --blue-tint: #dce9f5;
+        --margin: 16px;
+        --rail: 18%;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        background-color: var(--paper);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--blue-deep);
+        outline-offset: 2px;
+      }
+      .sheet {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 var(--margin);
+      }
+      .mono {
+        font-family: 'DM Mono', monospace;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.2;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+      }
+      .serif {
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-weight: 400;
+      }
+      .body-text {
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 400;
+        font-size: 15px;
+        line-height: 22.5px;
+      }
+      /* Hairline drawing */
+      .rule-line {
+        height: 1px;
+        background-color: var(--rule);
+        width: 100%;
+        transform-origin: left center;
+      }
+      /* Navigation */
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+      .nav-brand {
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-link {
+        color: var(--ink);
+        position: relative;
+        padding: 4px 0;
+        opacity: 0;
+        transition: opacity 200ms ease, color 150ms ease;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background-color: var(--ink);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 180ms ease;
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-link--accent:hover {
+        color: var(--blue);
+      }
+      .nav-link--accent:hover::after {
+        background-color: var(--blue);
+      }
+      .nav-rule {
+        transform: scaleX(0);
+        transition: transform 600ms linear;
+      }
+      .is-loaded .nav-rule {
+        transform: scaleX(1);
+      }
+      .is-loaded .nav-brand,
+      .is-loaded .nav-link {
+        opacity: 1;
+      }
+      .is-loaded .nav-link:nth-child(1) {
+        transition-delay: 280ms;
+      }
+      .is-loaded .nav-link:nth-child(2) {
+        transition-delay: 360ms;
+      }
+      .is-loaded .nav-link:nth-child(3) {
+        transition-delay: 440ms;
+      }
+      .is-loaded .nav-link:nth-child(4) {
+        transition-delay: 520ms;
+      }
+      /* Hero Title */
+      .hero-title-wrap {
+        margin-top: -14px;
+        margin-bottom: 16px;
+      }
+      .hero-title {
+        font-size: clamp(54px, 12.77vw, 184px);
+        line-height: 0.82;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+      }
+      .title-line-mask {
+        display: block;
+        overflow: hidden;
+      }
+      .title-line {
+        display: block;
+        transform: translateY(34%);
+        opacity: 0;
+        transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms ease-out;
+      }
+      .is-loaded .title-line-1 {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .is-loaded .title-line-2 {
+        transform: translateY(0);
+        opacity: 1;
+        transition-delay: 120ms;
+      }
+      /* Hero Band */
+      .hero-band {
+        position: relative;
+        background-color: var(--paper-hero);
+        overflow: hidden;
+      }
+      .hero-artwork {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8;
+        transform: scale(1.03);
+        transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      .is-loaded .hero-artwork {
+        transform: scale(1);
+      }
+      .hero-band-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-rule-top,
+      .hero-rule-bottom {
+        transform: scaleX(0);
+        transition: transform 500ms linear;
+      }
+      .is-loaded .hero-rule-top,
+      .is-loaded .hero-rule-bottom {
+        transform: scaleX(1);
+        transition-delay: 400ms;
+      }
+      .hero-sub {
+        padding-top: 18px;
+        padding-bottom: 38px;
+        font-size: 48px;
+        line-height: 53px;
+        letter-spacing: -1.7px;
+        color: var(--ink);
+      }
+      .hero-lede-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: var(--rail) 1fr;
+        opacity: 0;
+        transition: opacity 400ms ease;
+      }
+      .is-loaded .hero-lede-grid {
+        opacity: 1;
+        transition-delay: 700ms;
+      }
+      .hero-lede-col {
+        padding-left: 35%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        color: var(--ink-muted);
+        font-size: 15px;
+        line-height: 23px;
+      }
+      .hero-lede-col p+p {
+        margin-top: 10px;
+      }
+      .hero-tags {
+        margin-top: 80px;
+        padding-bottom: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        color: var(--ink-muted);
+        opacity: 0;
+        transition: opacity 400ms ease;
+      }
+      .is-loaded .hero-tags {
+        opacity: 1;
+        transition-delay: 700ms;
+      }
+      /* Section Layout */
+      .section-grid {
+        display: grid;
+        grid-template-columns: var(--rail) 1fr;
+        padding-top: 24px;
+      }
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink);
+        align-self: start;
+      }
+      .section-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--blue);
+        flex-shrink: 0;
+      }
+      .section-content {
+        min-width: 0;
+      }
+      /* About */
+      .about-section {
+        padding-bottom: 84px;
+      }
+      .about-copy {
+        max-width: 660px;
+        color: var(--ink);
+      }
+      .about-copy p+p {
+        margin-top: 24px;
+      }
+      /* What I Do */
+      .service-row {
+        position: relative;
+        padding-top: 16px;
+        padding-bottom: 34px;
+        display: grid;
+        grid-template-columns: 340px 320px;
+        gap: 48px;
+      }
+      .service-row .rule-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: scaleX(0);
+        transition: transform 500ms linear;
+      }
+      .service-row.is-visible .rule-line {
+        transform: scaleX(1);
+      }
+      .status-tag {
+        display: inline-block;
+        padding: 3px 6px;
+        background-color: var(--blue-tint);
+        color: var(--ink);
+        margin-bottom: 12px;
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 250ms ease-out 200ms;
+      }
+      .service-row.is-visible .status-tag {
+        clip-path: inset(0 0 0 0);
+      }
+      .service-head h3 {
+        font-size: 25px;
+        line-height: 30px;
+        letter-spacing: -0.6px;
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity 300ms ease 320ms;
+      }
+      .service-side {
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity 300ms ease 320ms;
+      }
+      .service-row.is-visible .service-head h3,
+      .service-row.is-visible .service-side {
+        opacity: 1;
+      }
+      /* Writing */
+      .writing-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        padding-top: 16px;
+        padding-bottom: 32px;
+        min-height: 470px;
+        align-content: start;
+      }
+      .writing-row .rule-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: scaleX(0);
+        transition: transform 500ms linear, background-color 160ms ease;
+      }
+      .writing-row.is-visible .rule-line {
+        transform: scaleX(1);
+      }
+      .writing-row:hover .rule-line {
+        background-color: var(--ink);
+      }
+      .writing-date {
+        color: var(--ink-muted);
+        padding-top: 10px;
+        opacity: 0;
+        transition: opacity 300ms ease 150ms;
+      }
+      .writing-row.is-visible .writing-date {
+        opacity: 1;
+      }
+      .writing-body h3 {
+        font-size: 25px;
+        line-height: 30px;
+        letter-spacing: -0.6px;
+        color: var(--ink);
+        transform: translateY(8px);
+        opacity: 0;
+        transition: transform 500ms ease-out 250ms, opacity 500ms ease-out 250ms;
+      }
+      .writing-row.is-visible .writing-body h3 {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .writing-body p {
+        margin-top: 16px;
+        color: var(--ink);
+        max-width: 540px;
+        opacity: 0;
+        transition: opacity 400ms ease 350ms;
+      }
+      .writing-row.is-visible .writing-body p {
+        opacity: 1;
+      }
+      .arrow-glyph {
+        display: inline-block;
+        margin-left: 6px;
+        font-family: 'DM Mono', monospace;
+        font-size: 16px;
+        transition: transform 160ms ease;
+      }
+      .writing-row:hover .arrow-glyph,
+      .tool-row:hover .arrow-glyph {
+        transform: translate(3px, -3px);
+      }
+      /* Projects & Tools */
+      .tool-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        padding-top: 26px;
+        padding-bottom: 42px;
+        align-content: start;
+      }
+      .tool-row .rule-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: background-color 160ms ease;
+      }
+      .tool-row:hover .rule-line {
+        background-color: var(--ink);
+      }
+      .tool-meta {
+        color: var(--ink-muted);
+        padding-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .tool-body h3 {
+        font-size: 25px;
+        line-height: 30px;
+        letter-spacing: -0.6px;
+        color: var(--ink);
+      }
+      .tool-body p {
+        margin-top: 16px;
+        color: var(--ink);
+        max-width: 540px;
+      }
+      /* FAQ */
+      .faq-section {
+        padding-bottom: 210px;
+      }
+      .faq-spacer {
+        height: 120px;
+      }
+      .faq-item {
+        border-top: 1px solid var(--rule);
+      }
+      .faq-item:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+      .faq-trigger {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 18px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .faq-question {
+        font-size: 25px;
+        line-height: 31px;
+        letter-spacing: -0.5px;
+      }
+      .faq-plus {
+        font-size: 28px;
+        line-height: 1;
+        color: var(--ink);
+        flex-shrink: 0;
+        transition: transform 200ms ease-in-out;
+      }
+      .faq-item.is-open .faq-plus {
+        transform: rotate(45deg);
+      }
+      .faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 300ms ease;
+      }
+      .faq-item.is-open .faq-panel {
+        grid-template-rows: 1fr;
+      }
+      .faq-panel-inner {
+        overflow: hidden;
+      }
+      .faq-answer {
+        padding-bottom: 22px;
+        max-width: 680px;
+        color: var(--ink-muted);
+      }
+      /* Earlier Work (Dark Band) */
+      .dark-band {
+        background-color: var(--ink);
+        color: var(--paper);
+        padding-top: 28px;
+        padding-bottom: 110px;
+      }
+      .dark-band .section-grid {
+        padding-top: 0;
+      }
+      .dark-band .section-label {
+        color: var(--paper);
+      }
+      .quote-row {
+        position: relative;
+        padding-top: 24px;
+        padding-bottom: 42px;
+      }
+      .quote-row .rule-line,
+      .quote-closing-rule {
+        background-color: var(--rule);
+        transform: scaleX(0);
+        transition: transform 600ms linear;
+      }
+      .quote-row .rule-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .quote-row.is-visible .rule-line,
+      .quote-row.is-visible .quote-inner-rule,
+      .dark-band.is-visible .quote-closing-rule {
+        transform: scaleX(1);
+      }
+      .quote-text {
+        font-size: 25px;
+        line-height: 31px;
+        letter-spacing: -0.5px;
+        color: var(--paper);
+        text-indent: -0.4em;
+        opacity: 0;
+        transition: opacity 400ms ease 400ms;
+      }
+      .quote-row.is-visible .quote-text {
+        opacity: 1;
+      }
+      .quote-inner-rule {
+        margin-top: 20px;
+        height: 1px;
+        background-color: var(--rule);
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 600ms linear;
+      }
+      .quote-attr {
+        margin-top: 20px;
+        opacity: 0;
+        transition: opacity 400ms ease 400ms;
+      }
+      .quote-row.is-visible .quote-attr {
+        opacity: 1;
+      }
+      .quote-name {
+        font-size: 15px;
+        color: var(--paper);
+      }
+      .quote-role {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-muted);
+        margin-left: 4px;
+      }
+      /* Find Me */
+      .find-me-section {
+        padding-top: 14px;
+        min-height: 270px;
+      }
+      .find-me-section .section-grid {
+        padding-top: 0;
+      }
+      .find-me-label {
+        color: var(--blue);
+      }
+      .find-me-heading {
+        font-size: 36px;
+        line-height: 43px;
+        letter-spacing: -1.1px;
+        color: var(--ink);
+      }
+      .find-me-sub {
+        margin-top: 16px;
+        color: var(--ink);
+      }
+      .find-me-links {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .find-me-link {
+        color: var(--ink);
+        transition: color 150ms ease;
+      }
+      .find-me-link:hover {
+        color: var(--blue-deep);
+      }
+      .find-me-email {
+        color: var(--ink);
+        transition: color 400ms ease;
+      }
+      .find-me-section.is-visible .find-me-email {
+        color: var(--blue);
+      }
+      .find-me-section.is-visible .find-me-email:hover {
+        color: var(--blue-deep);
+      }
+      /* Footer */
+      .footer-bar {
+        padding-top: 22px;
+        padding-bottom: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .footer-mark {
+        width: 46px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+      .footer-copy {
+        color: var(--ink);
+      }
+      /* Responsive: <= 1100px */
+      @media (max-width: 1100px) {
+        .hero-lede-col {
+          padding-left: 0;
+          gap: 32px;
+        }
+        .service-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+      }
+      /* Responsive: <= 700px */
+      @media (max-width: 700px) {
+        :root {
+          --margin: 12px;
+        }
+        .nav {
+          height: 64px;
+        }
+        .nav .mono,
+        .nav-link {
+          font-size: 10px;
+        }
+        .nav-links {
+          max-width: 210px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          gap: 6px 16px;
+        }
+        .hero-title {
+          font-size: 13.6vw;
+          line-height: 0.85;
+        }
+        .hero-sub {
+          font-size: 28px;
+          line-height: 32px;
+          letter-spacing: -0.8px;
+          padding-bottom: 24px;
+        }
+        .hero-lede-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-lede-col {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          font-size: 14px;
+          line-height: 21px;
+        }
+        .hero-tags {
+          margin-top: 40px;
+          font-size: 9px;
+          gap: 8px 12px;
+        }
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-label {
+          margin-bottom: 26px;
+        }
+        .service-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .service-head h3,
+        .writing-body h3,
+        .tool-body h3 {
+          font-size: 23px;
+          line-height: 28px;
+        }
+        .writing-row,
+        .tool-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          min-height: auto;
+        }
+        .writing-date,
+        .tool-meta {
+          padding-top: 0;
+        }
+        .faq-spacer {
+          height: 48px;
+        }
+        .faq-section {
+          padding-bottom: 96px;
+        }
+        .faq-question {
+          font-size: 20px;
+          line-height: 26px;
+        }
+        .quote-text {
+          font-size: 22px;
+          line-height: 28px;
+        }
+        .quote-attr {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .quote-role {
+          margin-left: 0;
+        }
+        .quote-dot {
+          display: none;
+        }
+        .footer-bar {
+          flex-wrap: wrap;
+        }
+        .footer-mark {
+          display: none;
+        }
+      }
+      /* Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          transition-delay: 0ms !important;
+          animation-duration: 0.01ms !important;
+        }
+        .nav-brand,
+        .nav-link,
+        .title-line,
+        .hero-lede-grid,
+        .hero-tags,
+        .service-head h3,
+        .service-side,
+        .writing-date,
+        .writing-body h3,
+        .writing-body p,
+        .quote-text,
+        .quote-attr {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .nav-rule,
+        .hero-rule-top,
+        .hero-rule-bottom,
+        .rule-line,
+        .quote-inner-rule,
+        .quote-closing-rule {
+          transform: scaleX(1) !important;
+        }
+        .status-tag {
+          clip-path: none !important;
+        }
+        .hero-artwork {
+          transform: none !important;
+        }
+        .nav-link,
+        .find-me-link,
+        .find-me-email {
+          transition: color 150ms ease !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <header>
+        <nav class="nav" aria-label="Primary">
+          <a href="#" class="nav-brand mono">T. NISHIMURA</a>
+          <div class="nav-links">
+            <a href="#about" class="nav-link mono">ABOUT</a>
+            <a href="#work" class="nav-link mono">WORK</a>
+            <a href="#writing" class="nav-link mono">WRITING</a>
+            <a href="#find-me" class="nav-link nav-link--accent mono">FIND ME</a>
+          </div>
+        </nav>
+        <div class="rule-line nav-rule"></div>
+      </header>
+      <main>
+        <!-- Hero -->
+        <section aria-label="Introduction">
+          <div class="hero-title-wrap">
+            <h1 class="hero-title serif">
+              <span class="title-line-mask"><span class="title-line title-line-1">Modern Search</span></span>
+              <span class="title-line-mask"><span class="title-line title-line-2">&amp; AI Strategist</span></span>
+            </h1>
+          </div>
+          <div class="hero-band">
+            <img src="https://tryjuice.ai/api/photos/3aaae0e6-d658-43e1-bc55-8d0096d8482e/0.jpg" data-img="0" alt="Abstract editorial artwork of a sweeping folded wave in warm paper and deep charcoal tones" class="hero-artwork" width="1408" height="470">
+            <div class="hero-band-inner">
+              <div class="rule-line hero-rule-top"></div>
+              <p class="hero-sub serif">Timothy Nishimura · Charleston Metropolitan Area</p>
+              <div class="hero-lede-grid">
+                <div></div>
+                <div class="hero-lede-col">
+                  <div>
+                    <p>I advise real estate and SaaS teams on SEO, AI search visibility, and content strategy. Then I build the schema tools and Claude-skill pipelines that make the strategy real.</p>
+                  </div>
+                  <div>
+                    <p>At Sierra Interactive, I help brands show up correctly as search moves from ranked links to AI-generated answers.</p>
+                    <p>I also build things that make it happen.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-tags mono" aria-label="Specialties">
+                <span>ENTITY SEO</span>
+                <span>GEO</span>
+                <span>AEO</span>
+                <span>KNOWLEDGE GRAPH</span>
+                <span>AI TRANSFORMATION</span>
+                <span>AGENTIC BUILDER</span>
+                <span>CLAUDE SKILL DEV</span>
+                <span>GOOGLE SEARCH ADS</span>
+              </div>
+              <div class="rule-line hero-rule-bottom"></div>
+            </div>
+          </div>
+        </section>
+        <!-- § About -->
+        <section id="about" class="about-section">
+          <div class="rule-line"></div>
+          <div class="section-grid">
+            <div class="section-label mono">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span>§ About</span>
+            </div>
+            <div class="section-content">
+              <div class="about-copy body-text">
+                <p>My work at Sierra Interactive is shifting from customer education toward SEO, content strategy, and AI transformation. The goal is helping real estate and SaaS teams show up correctly as search moves from ranked links to AI-generated answers.</p>
+                <p>I also build things. Real Estate Schema is a structured data generator for agents. Crawl Engine is a TypeScript crawler with an MCP server, written because the alternative was a subscription I didn’t want to pay for.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- § What I Do -->
+        <section id="work">
+          <div class="rule-line"></div>
+          <div class="section-grid">
+            <div class="section-label mono">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span>§ What I Do</span>
+            </div>
+            <div class="section-content">
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">ACTIVE</span>
+                  <h3 class="serif">SEO &amp; Content Strategy</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Strategy for real estate and SaaS teams as search shifts from ranked links to AI-generated answers. Traditional SEO, GEO, and AEO, under one plan.</p>
+                </div>
+              </article>
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">ACTIVE</span>
+                  <h3 class="serif">AI Transformation</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Helping teams adapt content, workflows, and structured data for a search landscape where AI answers first and links come second.</p>
+                </div>
+              </article>
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">ACTIVE</span>
+                  <h3 class="serif">Entity SEO &amp; Schema</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Helping Google resolve who you are, not just what your page says. Google is a resolution system. Treat it like one.</p>
+                </div>
+              </article>
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">ACTIVE</span>
+                  <h3 class="serif">Agentic Builder</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Claude skills, multi-step pipelines, and autonomous workflows that encode real domain expertise.</p>
+                </div>
+              </article>
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">ACTIVE</span>
+                  <h3 class="serif">Customer Education</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Onboarding content, feature guides, and in-app walkthroughs. Turn a confused new customer into a confident one before they churn.</p>
+                </div>
+              </article>
+              <article class="service-row">
+                <div class="rule-line"></div>
+                <div class="service-head">
+                  <span class="status-tag mono">SHIPPED</span>
+                  <h3 class="serif">Tool Building</h3>
+                </div>
+                <div class="service-side body-text">
+                  <p>Real Estate Schema generates valid JSON-LD for agents in seconds, no code required.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <!-- § Writing -->
+        <section id="writing">
+          <div class="rule-line"></div>
+          <div class="section-grid">
+            <div class="section-label mono">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span>§ Writing</span>
+            </div>
+            <div class="section-content">
+              <a href="#writing" class="writing-row">
+                <div class="rule-line"></div>
+                <span class="writing-date mono">NOVEMBER 2026</span>
+                <div class="writing-body">
+                  <h3 class="serif">Real Estate Schema: What Wasn’t Resolved, and How I Resolved It<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">An AI research agent found my schema tool and its dataset, then couldn’t say who built it. Four gaps, four fixes.</p>
+                </div>
+              </a>
+              <a href="#writing" class="writing-row">
+                <div class="rule-line"></div>
+                <span class="writing-date mono">JUNE 2026</span>
+                <div class="writing-body">
+                  <h3 class="serif">I Wanted a Free Screaming Frog. I Built a Crawl Engine<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">An open-source TypeScript crawler with a native MCP server.</p>
+                </div>
+              </a>
+              <a href="#writing" class="writing-row">
+                <div class="rule-line"></div>
+                <span class="writing-date mono">MAY 2025</span>
+                <div class="writing-body">
+                  <h3 class="serif">How I Turned My French Vocabulary Chatbot Into a Custom GPT<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">From ManyChat to the GPT Store.</p>
+                </div>
+              </a>
+              <a href="#writing" class="writing-row">
+                <div class="rule-line"></div>
+                <span class="writing-date mono">MAY 2025</span>
+                <div class="writing-body">
+                  <h3 class="serif">My AI Tool Has the Most Boring Name Ever<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">Built a topic cluster generator. Named it forgettably. Ships great.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- § Projects & Tools -->
+        <section id="projects">
+          <div class="rule-line"></div>
+          <div class="section-grid">
+            <div class="section-label mono">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span>§ Projects &amp; Tools</span>
+            </div>
+            <div class="section-content">
+              <a href="#projects" class="tool-row">
+                <div class="rule-line"></div>
+                <div class="tool-meta mono">
+                  <span>TOOL</span>
+                  <span>2026</span>
+                </div>
+                <div class="tool-body">
+                  <h3 class="serif">Real Estate Schema, a JSON-LD Generator for Agents<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">Valid Schema.org data for listings, agent profiles, and open houses. Set your profile once. Copy and paste.</p>
+                </div>
+              </a>
+              <a href="#projects" class="tool-row">
+                <div class="rule-line"></div>
+                <div class="tool-meta mono">
+                  <span>PROJECT</span>
+                  <span>2025</span>
+                </div>
+                <div class="tool-body">
+                  <h3 class="serif">The Tide Clock<span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+                  <p class="body-text">Live NOAA tide predictions blended by physical distance. Works anywhere in the US.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- § FAQ -->
+        <section id="faq" class="faq-section">
+          <div class="rule-line"></div>
+          <div class="section-grid">
+            <div class="section-label mono">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span>§ FAQ</span>
+            </div>
+            <div class="section-content">
+              <div class="faq-spacer"></div>
+              <div class="faq-list">
+                <div class="faq-item">
+                  <button class="faq-trigger" type="button" aria-expanded="false">
+                    <span class="faq-question serif">What’s the difference between SEO, GEO, and AEO?</span>
+                    <span class="faq-plus serif" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer body-text">SEO gets your page ranked in a list of links. GEO and AEO get your content cited directly inside an AI-generated answer. In practice they’re the same discipline: clear entities, structured data, content built to be quoted.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-trigger" type="button" aria-expanded="false">
+                    <span class="faq-question serif">What is entity SEO, and why does it matter now?</span>
+                    <span class="faq-plus serif" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer body-text">Making sure Google and AI systems resolve who or what you are, not just what your page says. AI answers pull from resolved entities. Unresolved means invisible.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-trigger" type="button" aria-expanded="false">
+                    <span class="faq-question serif">Do I need to rebuild my site for AI search?</span>
+                    <span class="faq-plus serif" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer body-text">Usually no. Most sites need cleaner entity resolution, valid structured data, and pages structured so machines can quote them without guessing.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <!-- § Earlier Work (Full-bleed dark band) -->
+    <section class="dark-band" aria-label="Earlier Work">
+      <div class="sheet">
+        <div class="section-grid">
+          <div class="section-label mono">
+            <span class="section-dot" aria-hidden="true"></span>
+            <span>§ Earlier Work</span>
+          </div>
+          <div class="section-content">
+            <div class="quote-row">
+              <div class="rule-line"></div>
+              <blockquote class="quote-text serif">“Instrumental in securing the first NAR President to appear on the Secrets of Top Selling Agents podcast.”</blockquote>
+              <div class="quote-inner-rule"></div>
+              <p class="quote-attr">
+                <span class="quote-name serif">Joe Sesso, MBA, 2x Best-Selling Author</span>
+                <span class="quote-dot"> · </span>
+                <span class="quote-role">Co-Founder</span>
+              </p>
+            </div>
+            <div class="quote-row">
+              <div class="rule-line"></div>
+              <blockquote class="quote-text serif">“Timothy is the type of person who will always go the extra mile.”</blockquote>
+              <div class="quote-inner-rule"></div>
+              <p class="quote-attr">
+                <span class="quote-name serif">Lila Kanouse</span>
+                <span class="quote-dot"> · </span>
+                <span class="quote-role">Digital Ecosystem Engineer</span>
+              </p>
+            </div>
+            <div class="rule-line quote-closing-rule"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Find me & Footer -->
+    <div class="sheet">
+      <section id="find-me" class="find-me-section">
+        <div class="section-grid">
+          <div class="section-label mono find-me-label">
+            <span>FIND ME</span>
+          </div>
+          <div class="section-content">
+            <h2 class="find-me-heading serif">Find me</h2>
+            <p class="find-me-sub body-text">Write directly or connect professionally.</p>
+            <div class="find-me-links mono">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="find-me-link">LINKEDIN ↗</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="find-me-link">GITHUB ↗</a>
+              <a href="mailto:tim@tnishimura.com" class="find-me-email">TIM@TNISHIMURA.COM ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="rule-line"></div>
+        <div class="footer-bar">
+          <svg class="footer-mark" viewBox="0 0 46 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TN monogram">
+            <rect x="0" y="0" width="46" height="6" fill="#1c1c1e" />
+            <rect x="0" y="0" width="6" height="34" fill="#1c1c1e" />
+            <rect x="40" y="0" width="6" height="17" fill="#1c1c1e" />
+            <circle cx="3" cy="31" r="3" fill="#1c1c1e" />
+          </svg>
+          <p class="footer-copy mono">© 2026 TIMOTHY NISHIMURA · CHARLESTON, SC</p>
+          <p class="footer-copy mono">SITE BY TIM</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function() {
+        // Trigger on-load entrance
+        requestAnimationFrame(function() {
+          document.body.classList.add('is-loaded');
+        });
+        // FAQ Accordion
+        var triggers = document.querySelectorAll('.faq-trigger');
+        triggers.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var item = btn.closest('.faq-item');
+            var isOpen = item.classList.contains('is-open');
+            item.classList.toggle('is-open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+        // Scroll-triggered ruling & reveals
+        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var targets = document.querySelectorAll('.service-row, .writing-row, .quote-row, .dark-band, .find-me-section');
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          targets.forEach(function(el) {
+            el.classList.add('is-visible');
+          });
+          return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12
+        });
+        // Stagger What I Do rows by 80ms
+        var serviceRows = document.querySelectorAll('.service-row');
+        serviceRows.forEach(function(row, idx) {
+          row.style.transitionDelay = (idx * 80) + 'ms';
+        });
+        targets.forEach(function(el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

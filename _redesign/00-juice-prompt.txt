@@ -1,0 +1,59 @@
+Redesign the homepage of a personal site for Timothy Nishimura, a Modern Search & AI Strategist based in the Charleston Metropolitan Area. He advises real estate and SaaS teams on SEO, GEO, AEO, and AI search visibility, and builds the tools (schema generators, Claude-skill pipelines, a crawler) that make the strategy real.
+
+AUDIENCE & GOAL
+Marketing leads and founders at real estate and SaaS companies, plus peers in SEO. Within 10 seconds they should understand what he does, believe he actually builds things, and know how to reach him.
+
+DESIGN DIRECTION
+Editorial and confident, like a well-made print journal crossed with a technical field notebook. Keep the current identity but make it sharper and more modern:
+- Palette: warm paper background (#f4f2ee, secondary #ebe7e0), near-black ink (#1c1c1e, mid #4a4a50), hairline rules (#c9c4ba), one accent blue (#5b8db8, deep #2d5a84, tint #dce9f5). Use the blue sparingly.
+- Type: DM Serif Display for headlines, Newsreader for body text, DM Mono for labels, dates, tags, and metadata. Section labels use a "§" prefix in mono caps (e.g. "§ About").
+- Layout: generous whitespace, a strong grid, hairline dividers between sections, no heavy cards or drop shadows, no gradients, no stock-photo clichés. Subtle scroll-reveal motion at most.
+- Imagery: one abstract editorial image for the hero (e.g. topographic contour lines or a quiet knowledge-graph texture in the paper and blue palette). No people, no robots, no glowing AI brains.
+- Fully responsive, with a clean single column on mobile. Include a dark-mode variant using the same palette inverted (deep ink background, paper-colored text).
+
+SECTIONS & COPY (use this copy; tighten wording only where needed)
+
+1. Nav: "T. Nishimura" wordmark · About · Work · Writing · Find me
+
+2. Hero
+Eyebrow: SEO · GEO · AEO · AI Transformation
+Headline: Modern Search & AI Strategist
+Sub: Timothy Nishimura · Charleston Metropolitan Area
+Lede: I advise real estate and SaaS teams on SEO, AI search visibility, and content strategy. Then I build the schema tools and Claude-skill pipelines that make the strategy real.
+CTA: See what I do ↓
+Tag row: Entity SEO · GEO · AEO · Knowledge Graph · AI Transformation · Agentic Builder · Claude Skill Dev · Google Search Ads
+
+3. § About
+My work at Sierra Interactive is shifting from customer education toward SEO, content strategy, and AI transformation. The goal is helping real estate and SaaS teams show up correctly as search moves from ranked links to AI-generated answers.
+I also build things. Real Estate Schema is a structured data generator for agents. Crawl Engine is a TypeScript crawler with an MCP server, written because the alternative was a subscription I didn't want to pay for.
+Fact list (mono labels): Current Employer: Sierra Interactive · Based in: Charleston Metropolitan Area · Building: Claude skills, schema tools, and autonomous workflows · Interests: French (slowly), tennis, photography · Certified: HubSpot SEO · AEO Fundamentals
+
+4. § What I Do (six items, each with a small mono status tag)
+- SEO & Content Strategy (Active): Strategy for real estate and SaaS teams as search shifts from ranked links to AI-generated answers. Traditional SEO, GEO, and AEO, under one plan.
+- AI Transformation (Active): Helping teams adapt content, workflows, and structured data for a search landscape where AI answers first and links come second.
+- Entity SEO & Schema (Active): Helping Google resolve who you are, not just what your page says. Google is a resolution system. Treat it like one.
+- Agentic Builder (Active): Claude skills, multi-step pipelines, and autonomous workflows that encode real domain expertise.
+- Customer Education (Active): Onboarding content, feature guides, and in-app walkthroughs. Turn a confused new customer into a confident one before they churn.
+- Tool Building (Shipped): Real Estate Schema generates valid JSON-LD for agents in seconds, no code required.
+
+5. § Writing (list with mono dates)
+- November 2026: Real Estate Schema: What Wasn't Resolved, and How I Resolved It. An AI research agent found my schema tool and its dataset, then couldn't say who built it. Four gaps, four fixes.
+- June 2026: I Wanted a Free Screaming Frog. I Built a Crawl Engine. An open-source TypeScript crawler with a native MCP server.
+- May 2025: How I Turned My French Vocabulary Chatbot Into a Custom GPT. From ManyChat to the GPT Store.
+- May 2025: My AI Tool Has the Most Boring Name Ever. Built a topic cluster generator. Named it forgettably. Ships great.
+
+6. § Projects & Tools
+- Tool · 2026: Real Estate Schema, a JSON-LD Generator for Agents. Valid Schema.org data for listings, agent profiles, and open houses. Set your profile once. Copy and paste.
+- Project · 2025: The Tide Clock. Live NOAA tide predictions blended by physical distance. Works anywhere in the US.
+
+7. § FAQ (accordion)
+- What's the difference between SEO, GEO, and AEO? SEO gets your page ranked in a list of links. GEO and AEO get your content cited directly inside an AI-generated answer. In practice they're the same discipline: clear entities, structured data, content built to be quoted.
+- What is entity SEO, and why does it matter now? Making sure Google and AI systems resolve who or what you are, not just what your page says. AI answers pull from resolved entities. Unresolved means invisible.
+
+8. § Earlier Work: two pull-quote testimonials
+- "Instrumental in securing the first NAR President to appear on the Secrets of Top Selling Agents podcast." Joe Sesso, MBA, 2x Best-Selling Author · Co-Founder
+- "Timothy is the type of person who will always go the extra mile." Lila Kanouse, Digital Ecosystem Engineer
+
+9. Find me / footer: a short contact line with links for LinkedIn, GitHub, and Email, plus "© 2026 Timothy Nishimura".
+
+Make it feel like the site of someone who thinks carefully about how machines read the web: precise, quiet, and well-structured.
